@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SportClub | Gestión Deportiva Profesional</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --morado: #2E1A47;
+            --amarillo: #F2B705;
+            --blanco: #FFFFFF;
+            --negro: #1a1a1a;
+            --azul-perfil: #0056b3;
+            --verde-perfil: #218838;
+            --rojo-perfil: #c82333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Roboto', sans-serif; background-color: #f8f9fa; color: var(--negro); }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background: var(--morado);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 5px solid var(--amarillo);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo-area img { height: 65px; cursor: pointer; }
+        .nav-brand { color: white; font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: 2px; }
+
+        /* --- SISTEMA DE PÁGINAS --- */
+        .page { display: none; min-height: 90vh; animation: slideIn 0.4s ease-out; }
+        .page.active { display: block; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- HOME / FACHADA --- */
+        .hero {
+            background: linear-gradient(rgba(46, 26, 71, 0.85), rgba(46, 26, 71, 0.85)), 
+                        url('https://images.unsplash.com/photo-1540497077202-7c8a3999166f?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+
+        .hero h1 { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; color: var(--amarillo); margin-bottom: 20px; }
+        .hero p { max-width: 800px; font-size: 1.2rem; margin-bottom: 40px; line-height: 1.6; }
+
+        .access-cards { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .card-btn {
+            background: rgba(255,255,255,0.1);
+            border: 2px solid var(--amarillo);
+            padding: 30px;
+            border-radius: 15px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 220px;
+        }
+        .card-btn:hover { background: var(--amarillo); color: var(--morado); transform: translateY(-10px); }
+
+        /* --- FORMULARIOS --- */
+        .form-section { padding: 80px 20px; display: flex; justify-content: center; }
+        .form-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            border-top: 10px solid var(--morado);
+        }
+        .form-box h2 { margin-bottom: 25px; color: var(--morado); text-align: center; }
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        input:focus { border-color: var(--amarillo); }
+        .btn-submit { width: 100%; padding: 15px; background: var(--morado); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-submit:hover { background: var(--amarillo); color: var(--morado); }
+
+        /* --- DASHBOARDS --- */
+        .dash-layout { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background: var(--morado); color: white; padding: 30px; border-right: 6px solid var(--amarillo); }
+        .sidebar h3 { color: var(--amarillo); margin-bottom: 30px; font-size: 1.4rem; }
+        .menu-item { padding: 15px; border-radius: 10px; cursor: pointer; margin-bottom: 10px; transition: 0.2s; }
+        .menu-item:hover { background: rgba(255,255,255,0.1); color: var(--amarillo); }
+        .main-content { flex: 1; padding: 40px; background: #f0f2f5; }
+
+        .info-card { background: white; padding: 25px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .progress-bar { background: #eee; height: 30px; border-radius: 15px; overflow: hidden; margin: 20px 0; }
+        .progress-fill { background: var(--amarillo); height: 100%; width: 75%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--morado); }
+
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; }
+        th { background: var(--morado); color: var(--amarillo); padding: 15px; text-align: left; }
+        td { padding: 15px; border-bottom: 1px solid #eee; }
+
+        /* Colores por Rol */
+        .alumno-theme { border-left: 8px solid var(--azul-perfil); }
+        .profe-theme { border-left: 8px solid var(--verde-perfil); }
+        .admin-theme { border-left: 8px solid var(--rojo-perfil); }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <img src="img/captura.png.jpeg" alt="SportClub" onclick="showPage('home')">
+        </div>
+        <div class="nav-brand">SPORTCLUB</div>
+    </header>
+
+    <section id="home" class="page active">
+        <div class="hero">
+            <h1>BIENVENIDO AL CLUB</h1>
+            <p>Gestiona tus entrenamientos, revisa tu progreso y únete a las mejores clases. Elige tu perfil para comenzar.</p>
+            <div class="access-cards">
+                <div class="card-btn" onclick="showPage('registro-alumno')">
+                    <h2>ALUMNO</h2>
+                    <p>Entrena ahora</p>
+                </div>
+                <div class="card-btn" onclick="openLogin('profesor')">
+                    <h2>PROFESOR</h2>
+                    <p>Gestionar clases</p>
+                </div>
+                <div class="card-btn" onclick="openLogin('admin')">
+                    <h2>ADMIN</h2>
+                    <p>Control total</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="registro-alumno" class="page">
+        <div class="form-section">
+            <div class="form-box">
+                <h2>Inscripción Alumno</h2>
+                <input type="text" id="reg-nom" placeholder="Nombre">
+                <input type="text" id="reg-ape" placeholder="Apellido">
+                <input type="email" id="reg-mail" placeholder="Correo Electrónico">
+                <input type="text" id="reg-ciu" placeholder="Ciudad">
+                <button class="btn-submit" onclick="accederAlumno()">COMENZAR ENTRENAMIENTO</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="login-personal" class="page">
+        <div class="form-section">
+            <div class="form-box">
+                <h2 id="login-title">Acceso Personal</h2>
+                <p style="text-align:center; margin-bottom:15px; color:#666">Usa tus credenciales @sportmail.cl</p>
+                <input type="email" id="log-mail" placeholder="Correo Institucional">
+                <input type="password" id="log-pass" placeholder="Contraseña">
+                <button class="btn-submit" onclick="validarIngreso()">ENTRAR AL SISTEMA</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="dash-alumno" class="page">
+        <div class="dash-layout">
+            <aside class="sidebar">
+                <h3 id="side-user-name">ALUMNO</h3>
+                <p id="side-user-city" style="color: var(--amarillo); font-size: 0.9rem; margin-bottom: 20px;">Ciudad</p>
+                <div class="menu-item">🏠 Mi Progreso</div>
+                <div class="menu-item">📅 Horarios Disponibles</div>
+                <div class="menu-item">💪 Mis Rutinas</div>
+                <div class="menu-item" onclick="showPage('home')" style="color:#ff6b6b; margin-top: 40px;">🚪 Salir</div>
+            </aside>
+            <main class="main-content">
+                <div class="info-card alumno-theme">
+                    <h2>Avance Mensual</h2>
+                    <div class="progress-bar"><div class="progress-fill">75% Completado</div></div>
+                    <p>¡Sigue así! Estás a 3 clases de cumplir tu meta de Abril.</p>
+                </div>
+                <div class="info-card alumno-theme">
+                    <h3>Clases Disponibles: Lunes a Viernes</h3>
+                    <table>
+                        <thead>
+                            <tr><th>Disciplina</th><th>Horario</th><th>Cupos</th><th>Acción</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Spinning</td><td>09:00 - 18:00</td><td>5</td><td><button>Inscribir</button></td></tr>
+                            <tr><td>CrossFit</td><td>10:00 - 20:00</td><td>2</td><td><button>Inscribir</button></td></tr>
+                            <tr><td>Funcional</td><td>08:00 - 21:00</td><td>Lleno</td><td><button disabled>Lleno</button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <section id="dash-profesor" class="page">
+        <div class="dash-layout">
+            <aside class="sidebar" style="background: #1e3d23;">
+                <h3>COACH PANEL</h3>
+                <div class="menu-item">Mis Alumnos</div>
+                <div class="menu-item">Agenda de Clases</div>
+                <div class="menu-item" onclick="showPage('home')" style="color:#ff6b6b; margin-top: 40px;">Salir</div>
+            </aside>
+            <main class="main-content">
+                <div class="info-card profe-theme">
+                    <h2>Bienvenido, Instructor</h2>
+                    <p>Correo: personal.trannig.sportclub.@sportmail.cl</p>
+                </div>
+                <div class="info-card profe-theme">
+                    <h3>Lista de Alumnos Activos</h3>
+                    <p>Diego Pérez - <i>Progreso: 75%</i></p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <section id="dash-admin" class="page">
+        <div class="dash-layout">
+            <aside class="sidebar" style="background: #4a0e0e;">
+                <h3>ADMIN PANEL</h3>
+                <div class="menu-item">Cuentas y Pagos</div>
+                <div class="menu-item">Gestión de Personal</div>
+                <div class="menu-item" onclick="showPage('home')" style="color:#ff6b6b; margin-top: 40px;">Salir</div>
+            </aside>
+            <main class="main-content">
+                <div class="info-card admin-theme">
+                    <h2>Consola de Administración</h2>
+                    <p>Acceso Restringido: admi.sportclub.priv.@sportmail.cl</p>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <script>
+        let currentRole = "";
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function openLogin(role) {
+            currentRole = role;
+            document.getElementById('login-title').innerText = "Acceso " + role.toUpperCase();
+            showPage('login-personal');
+        }
+
+        function accederAlumno() {
+            const nom = document.getElementById('reg-nom').value;
+            const ciu = document.getElementById('reg-ciu').value;
+            if(nom && ciu) {
+                document.getElementById('side-user-name').innerText = nom;
+                document.getElementById('side-user-city').innerText = ciu;
+                showPage('dash-alumno');
+            } else { alert("Completa tu nombre y ciudad."); }
+        }
+
+        function validarIngreso() {
+            const mail = document.getElementById('log-mail').value;
+            const pass = document.getElementById('log-pass').value;
+
+            if (currentRole === 'profesor') {
+                if (mail === "personal.trannig.sportclub.@sportmail.cl" && pass === "12345sportclub") {
+                    showPage('dash-profesor');
+                } else { alert("Datos incorrectos"); }
+            } 
+            else if (currentRole === 'admin') {
+                if (mail === "admi.sportclub.priv.@sportmail.cl" && pass === "12345admi") {
+                    showPage('dash-admin');
+                } else { alert("Datos incorrectos"); }
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+// ...existing code...
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Coach · SportClub — Gestión de Alumnos</title>
+  <style>
+    :root{--morado:#2E1A47;--amarillo:#F2B705;--bg:#f4f6f8;--card:#fff}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#222}
+    header{background:var(--morado);color:#fff;padding:14px 5%;display:flex;justify-content:space-between;align-items:center}
+    header .brand{display:flex;gap:12px;align-items:center;cursor:pointer}
+    header img{height:46px}
+    nav ul{list-style:none;display:flex;gap:12px}
+    nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a.active, nav a:hover{background:rgba(255,255,255,0.08)}
+    main{padding:24px 5%}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:start}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.06)}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;font-size:0.95rem}
+    th{background:#fbf9ff;color:var(--morado)}
+    .list{display:flex;flex-direction:column;gap:8px}
+    .badge{display:inline-block;background:var(--amarillo);color:var(--morado);padding:6px 8px;border-radius:8px;font-weight:700}
+    .small{font-size:0.9rem;color:#555}
+    footer{padding:14px 5%;text-align:center;color:#666;font-size:0.9rem}
+    @media(max-width:920px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="location.reload()">
+      <img src="img\captura.png.jpeg" alt="SportClub">
+      <div>
+        <div style="font-weight:800">SPORTCLUB</div>
+        <div style="font-size:0.85rem;color:#ffd880">Panel Coach</div>
+      </div>
+    </div>
+
+    <nav>
+      <ul id="mainNav">
+        <li><a href="#" data-target="inicio" class="active" onclick="navClick(event)">Inicio</a></li>
+        <li><a href="#" data-target="alumnos" onclick="navClick(event)">Alumnos</a></li>
+        <li><a href="#" data-target="clases" onclick="navClick(event)">Clases</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="inicio" class="card">
+      <h2>Bienvenido, Coach</h2>
+      <p class="small">Gestión rápida de alumnos, clases y horarios.</p>
+      <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+        <div class="card" style="padding:12px;border-radius:8px;min-width:180px">
+          <div class="small">Alumnos activos</div>
+          <div style="font-size:1.6rem;font-weight:800">124</div>
+        </div>
+        <div class="card" style="padding:12px;border-radius:8px;min-width:180px">
+          <div class="small">Clases a la semana</div>
+          <div style="font-size:1.6rem;font-weight:800">18</div>
+        </div>
+        <div class="card" style="padding:12px;border-radius:8px;min-width:180px">
+          <div class="small">Clases hoy</div>
+          <div style="font-size:1.6rem;font-weight:800">3</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid" style="margin-top:18px">
+      <div>
+        <section id="alumnos" class="card" style="display:none">
+          <h3>Lista de Alumnos</h3>
+          <p class="small">Nombre — Correo</p>
+          <table aria-label="alumnos">
+            <thead>
+              <tr><th>Nombre</th><th>Correo</th><th>Acción</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Diego Pérez</td><td>diego.perez@example.com</td><td><button onclick="verAlumno('Diego')">Ver</button></td></tr>
+              <tr><td>María Gómez</td><td>maria.gomez@example.com</td><td><button onclick="verAlumno('María')">Ver</button></td></tr>
+              <tr><td>Carlos Ruiz</td><td>carlos.ruiz@example.com</td><td><button onclick="verAlumno('Carlos')">Ver</button></td></tr>
+              <tr><td>Ana Torres</td><td>ana.torres@example.com</td><td><button onclick="verAlumno('Ana')">Ver</button></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="clases" class="card" style="display:none; margin-top:12px">
+          <h3>Clases asignadas</h3>
+          <div class="list">
+            <div><strong>Entrenamiento funcional</strong> — Martes 19:00 — Sala B</div>
+            <div><strong>CrossFit</strong> — Lunes 18:00 — Sala A</div>
+            <div><strong>Spinning</strong> — Jueves 19:00 — Sala C</div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="card">
+          <h4>Horarios del Coach</h4>
+          <div class="list" style="margin-top:8px">
+            <div>Lunes — 17:30 - 20:00</div>
+            <div>Martes — 18:00 - 20:30</div>
+            <div>Jueves — 18:30 - 20:00</div>
+            <div>Viernes — 08:00 - 10:00</div>
+          </div>
+        </section>
+
+        <section class="card" style="margin-top:12px">
+          <h4>Acciones</h4>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button onclick="alert('Crear clase (demo)')">Crear clase</button>
+            <button onclick="alert('Enviar aviso (demo)')">Enviar aviso</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer>SportClub — Panel Coach</footer>
+
+  <script>
+    function navClick(e){
+      e.preventDefault();
+      document.querySelectorAll('#mainNav a').forEach(a=>a.classList.remove('active'));
+      e.target.classList.add('active');
+      const target = e.target.dataset.target;
+      document.querySelectorAll('main section, main #alumnos, main #clases').forEach(s=>s.style.display='none');
+      if(target === 'inicio'){ document.getElementById('inicio').style.display='block' }
+      if(target === 'alumnos'){ document.getElementById('alumnos').style.display='block' }
+      if(target === 'clases'){ document.getElementById('clases').style.display='block' }
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function verAlumno(nombre){ alert('Ver perfil de: ' + nombre) }
+
+    // inicial: mostrar inicio
+    document.getElementById('inicio').style.display = 'block';
+  </script>
+</body>
+</html>
